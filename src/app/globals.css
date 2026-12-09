@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+  Sistem desain Warteg Pak Sanam — POS Kasir Harian & Arus Kas.
+  Selaras dengan palet autentik Warteg Pak Sanam: krem hangat, espresso, aksen terakota,
+  radius tegas (6px kontrol, 10px kartu), kontras tinggi untuk layar sentuh kasir.
+*/
+
+@theme {
+  --color-cream: #faf7f2;
+  --color-sand: #efe7dc;
+  --color-paper: #ffffff;
+  --color-ink: #231815;
+  --color-ink-soft: #5c4a41;
+  --color-rule: #e3d6c8;
+  --color-edge: #8c7a6b;
+  --color-accent: #9e3700;
+  --color-accent-deep: #7f2b00;
+  --color-ok: #14633d;
+  --color-ok-bg: #e6f4ea;
+  --color-warn: #7a3b00;
+  --color-warn-bg: #fdf0d5;
+  --color-bad: #a4161a;
+  --color-bad-bg: #fde7e5;
+  --radius-ctl: 6px;
+  --radius-card: 10px;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.nota-rule {
+  border-top: 1px dashed var(--color-edge);
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
