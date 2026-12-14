@@ -24,12 +24,16 @@ Aplikasi ini menangani operasional **kasir harian (*dine-in* & *take-away*)** da
 - **Pengujian:** Vitest (unit test) & *Black-Box Testing* + Audit RLS + UAT Mitra
 - **Deployment:** Vercel
 
+## Deployment Web Daring
+
+- **Production / Preview Vercel:** https://project-mpsi-warteg-pos.vercel.app (Rute terlindungi oleh autentikasi staf `/login`)
+
 ## Roadmap 4 Minggu (Fast Tracking WBS 1.0–6.0)
 
 | Minggu | Fase & Target Utama | WBS Proposal | Status |
 | :--- | :--- | :--- | :--- |
 | **Minggu 1** | Inisiasi, Desain Sistem, Skema DB/RLS Supabase & UI Shell Wireframe | WBS 1.0 & 2.0 (A–E) | **Selesai** |
-| **Minggu 2** | Autentikasi Staf (`owner`/`kasir`) & Master Menu + Status *Habis* | WBS 3.0 (F) | Terjadwal |
+| **Minggu 2** | Autentikasi Staf (`owner`/`kasir`) & Master Menu + Status *Habis* | WBS 3.0 (F) | **Selesai** |
 | **Minggu 3** | Modul *Fast POS* Live, Cetak Struk & Tutup Kasir (*Shift Closing*) | WBS 4.0 (G–H) | Terjadwal |
 | **Minggu 4** | Modul Pengeluaran, Laporan Arus Kas PDF, Audit QA/RLS & UAT Mitra | WBS 5.0 & 6.0 (I–L) | Terjadwal |
 
@@ -38,6 +42,7 @@ Lihat rincian lengkap pada:
 - [Spesifikasi Arsitektur, ERD & Kebijakan RLS](docs/ARCHITECTURE.md)
 - [Log Pengendalian Perubahan (Change Log)](docs/CHANGE_LOG.md)
 - [Laporan Progres Minggu 1](docs/weekly-reports/week-01.md)
+- [Laporan Progres Minggu 2](docs/weekly-reports/week-02.md)
 
 ## Menjalankan Proyek Secara Lokal
 

@@ -29,18 +29,18 @@ Dokumen ini menjadi acuan kerja mingguan Kelompok 5 MPSI dan dasar pelaporan pro
 ---
 
 ### Minggu 2 — Autentikasi Berbasis Peran & Master Menu Harian (WBS 3.0)
-**Status:** Terjadwal
+**Status:** Selesai
 
-- [ ] **WBS 3.1 (Login Staf & Proteksi Rute):**
+- [x] **WBS 3.1 (Login Staf & Proteksi Rute):**
   - Halaman `/login` terhubung ke Supabase Auth (`signInWithPassword`, sesi cookie SSR).
   - Pembuatan akun uji `owner` dan `kasir` di Supabase Auth + profil di `staff_profiles`.
   - Middleware Next.js menolak akses tak terautentikasi ke seluruh rute aplikasi dan membatasi rute khusus `owner`.
-- [ ] **WBS 3.2 (CRUD Master Menu & Harga Satuan):**
+- [x] **WBS 3.2 (CRUD Master Menu & Harga Satuan):**
   - Halaman `/menu` bagi `owner` untuk menambah, mengubah harga/nama/kategori (`nasi`, `lauk`, `sayur`, `minuman`, `paket`), dan menonaktifkan menu.
-  - Validasi input harga positif (mitigasi R-05).
-- [ ] **WBS 3.3 (Status Stok & Menu Habis):**
+  - Validasi input harga positif (mitigasi R-05) beserta unit test Zod.
+- [x] **WBS 3.3 (Status Stok & Menu Habis):**
   - Tombol *toggle* cepat **Tersedia / Habis** memanggil RPC `toggle_status_menu` (dapat dioperasikan baik `owner` maupun `kasir` tanpa memberi hak ubah harga ke kasir).
-- [ ] **Deploy & Laporan Dosen:** Deploy preview pertama ke Vercel, screenshot uji login 2 peran & CRUD menu, `docs/weekly-reports/week-02.md` + `Laporan_Progres_Minggu_2_Kelompok_5.docx`.
+- [x] **Deploy & Laporan Dosen:** Deploy perdana ke Vercel (`https://project-mpsi-warteg-pos.vercel.app`), uji login 2 peran & CRUD/toggle *Habis* via Playwright, `docs/weekly-reports/week-02.md` + `Laporan_Progres_Minggu_2_Kelompok_5.docx`.
 
 ---
 
