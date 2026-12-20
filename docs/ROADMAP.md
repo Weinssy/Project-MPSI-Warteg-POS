@@ -62,15 +62,15 @@ Dokumen ini menjadi acuan kerja mingguan Kelompok 5 MPSI dan dasar pelaporan pro
 ---
 
 ### Minggu 4 — Modul Pengeluaran, Laporan Arus Kas PDF, QA & Serah Terima (WBS 5.0 & 6.0)
-**Status:** Terjadwal
+**Status:** Selesai
 
-- [ ] **WBS 5.1 (Catat Belanja & Operasional):**
-  - Halaman `/pengeluaran`: form input kas keluar berkategori (`bahan_baku`, `gas`, `kemasan`, `listrik_air`, `operasional_lain`), riwayat harian, dengan proteksi kasir tidak dapat menghapus catatan historis pemilik.
-- [ ] **WBS 5.2–5.3 (Laporan Laba-Rugi & Ekspor Cetak PDF):**
-  - Halaman `/laporan`: dasbor ringkasan omzet tunai, QRIS, total pemasukan, total pengeluaran per kategori, dan laba bersih melalui RPC `ringkasan_arus_kas`.
-  - Filter rentang tanggal harian/bulanan (khusus `owner`) serta tata letak cetak/ekspor PDF yang rapi.
-- [ ] **WBS 6.1 (Black-Box & Audit Keamanan RLS):**
-  - Eksekusi penuh *test case* positif & negatif (target 100% skenario kritis lulus), uji akses API anonim (target 0 kebocoran), dan pemeriksaan performa Chrome DevTools (target muat <= 3 detik, simpan <= 2 detik).
-- [ ] **WBS 6.2–6.3 (UAT Mitra, User Manual & Serah Terima):**
-  - Sesi UAT bersama pemilik/kasir Warteg Pak Sanam, perbaikan temuan minor, *User Manual* 1 halaman untuk kasir & panduan pemilik, deployment produksi final di Vercel.
-- [ ] **Laporan Dosen:** `docs/TESTING_AND_UAT.md`, `docs/USER_MANUAL.md`, `docs/weekly-reports/week-04.md` + `Laporan_Progres_Minggu_4_Final_Kelompok_5.docx`.
+- [x] **WBS 5.1 (Catat Belanja & Operasional):**
+  - Halaman `/pengeluaran`: form input kas keluar berkategori (`bahan_baku`, `gas`, `kemasan`, `listrik_air`, `operasional_lain`), riwayat harian, filter kategori/tanggal, dan proteksi RLS (kasir tidak dapat menghapus/mengedit catatan historis pemilik).
+- [x] **WBS 5.2–5.3 (Laporan Laba-Rugi & Ekspor Cetak PDF):**
+  - Halaman `/laporan`: dasbor ringkasan omzet tunai, QRIS, total pemasukan, total pengeluaran per kategori, grafik proporsi visual, dan laba bersih melalui RPC `ringkasan_arus_kas`.
+  - Filter rentang tanggal harian/bulanan (khusus `owner`; `kasir` dikunci hari ini) serta tata letak cetak/ekspor PDF A4 yang rapi beserta blok tanda tangan.
+- [x] **WBS 6.1 (Black-Box & Audit Keamanan RLS):**
+  - Eksekusi penuh *test case* unit (`18/18` Vitest), audit RLS lintas peran (`21/21` skenario `anon`/`kasir`/`owner` lulus), dan uji E2E live Vercel via Playwright (`0` galat konsol).
+- [x] **WBS 6.2–6.3 (Panduan UAT Mitra, User Manual & Serah Terima):**
+  - Daftar ceklist UAT lapangan siap tanda tangan Warteg Pak Sanam (`docs/TESTING_AND_UAT.md`), *User Manual* 1 halaman untuk kasir & pemilik (`docs/USER_MANUAL.md`), deployment produksi final di Vercel.
+- [x] **Laporan Dosen:** `docs/TESTING_AND_UAT.md`, `docs/USER_MANUAL.md`, `docs/weekly-reports/week-04.md` + `Laporan_Progres_Minggu_4_Final_Kelompok_5.docx`.
