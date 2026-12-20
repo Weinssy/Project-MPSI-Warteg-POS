@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Clock,
   Database,
+  FileBarChart2,
   GitBranch,
   Lock,
   Layers,
@@ -60,12 +61,12 @@ const ROADMAP_WEEKS = [
     week: "Minggu 4",
     wbs: "WBS 5.0 & 6.0",
     title: "Pengeluaran, Arus Kas PDF, QA & Serah Terima",
-    status: "Terjadwal",
-    done: false,
+    status: "Selesai",
+    done: true,
     deliverables: [
-      "Modul Pengeluaran belanja harian (5 kategori operasional)",
-      "Dasbor Laporan Arus Kas & Laba Bersih + ekspor cetak PDF",
-      "Uji Black-Box, Audit Keamanan RLS lintas peran & UAT Mitra",
+      "Modul Pengeluaran belanja harian 5 kategori (/pengeluaran)",
+      "Dasbor Laporan Arus Kas & Laba Bersih + cetak PDF (/laporan)",
+      "Uji Black-Box, Audit Keamanan RLS lintas peran & panduan UAT Mitra",
       "User Manual 1 halaman + Laporan Final Minggu 4 (.docx)",
     ],
   },
@@ -93,7 +94,7 @@ export default async function HomePage() {
                 <span>·</span>
                 <span>Dosen: Fahrul Razi, S.Kom., M.Kom.</span>
                 <span>·</span>
-                <span>Sprint Minggu 3 Aktif</span>
+                <span>Proyek Selesai (Minggu 4 / 4 — 100%)</span>
               </div>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                 Selamat Datang, {staff.profile.nama}
@@ -103,9 +104,12 @@ export default async function HomePage() {
                 <strong className="text-ink uppercase">
                   {staff.profile.role}
                 </strong>
-                . Modul <strong className="text-ink">Fast POS Kasir</strong> dan{" "}
-                <strong className="text-ink">Tutup Kasir (Shift)</strong> kini
-                aktif terhubung ke fungsi PostgreSQL RPC Supabase.
+                . Seluruh modul inti (<strong className="text-ink">Master Menu</strong>,{" "}
+                <strong className="text-ink">Fast POS</strong>,{" "}
+                <strong className="text-ink">Tutup Kasir</strong>,{" "}
+                <strong className="text-ink">Pengeluaran</strong>, dan{" "}
+                <strong className="text-ink">Laporan Arus Kas PDF</strong>) sudah
+                aktif 100%.
               </p>
             </div>
 
@@ -117,6 +121,13 @@ export default async function HomePage() {
                 <Calculator className="h-4 w-4" aria-hidden="true" />
                 Buka Fast POS
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/laporan"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-[6px] border border-rule bg-cream px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-sand"
+              >
+                <FileBarChart2 className="h-4 w-4" aria-hidden="true" />
+                Laporan Arus Kas
               </Link>
               <Link
                 href="/shift"
@@ -158,11 +169,11 @@ export default async function HomePage() {
                 <Layers className="h-4 w-4 text-accent" aria-hidden="true" />
                 Modul Aktif
               </div>
-              <p className="mt-1.5 text-lg font-extrabold text-ink">
-                /menu, /pos, /shift
+              <p className="mt-1.5 text-base font-extrabold text-ink">
+                5 Modul Lengkap
               </p>
               <p className="text-xs text-ink-soft">
-                Transaksi live &amp; tutup kasir
+                /menu, /pos, /shift, /pengeluaran, /laporan
               </p>
             </div>
             <div className="rounded-[8px] border border-rule bg-cream p-3.5">
@@ -171,10 +182,10 @@ export default async function HomePage() {
                 Progres Roadmap
               </div>
               <p className="mt-1.5 text-lg font-extrabold text-ink">
-                Minggu 3 / 4
+                Minggu 4 / 4
               </p>
               <p className="text-xs text-ink-soft">
-                80% kumulatif (WBS 1.0–4.0)
+                100% selesai (WBS 1.0–6.0)
               </p>
             </div>
           </div>

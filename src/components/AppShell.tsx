@@ -62,18 +62,18 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: "pengeluaran",
-    href: null,
+    href: "/pengeluaran",
     label: "Pengeluaran Belanja",
     sprint: "Minggu 4",
-    status: "planned",
+    status: "ready",
     icon: Wallet,
   },
   {
     id: "laporan",
-    href: null,
+    href: "/laporan",
     label: "Laporan Arus Kas",
     sprint: "Minggu 4",
-    status: "planned",
+    status: "ready",
     icon: FileBarChart2,
   },
 ];
@@ -125,7 +125,7 @@ export function AppShell({
             </div>
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border border-ok/30 bg-ok-bg px-2.5 py-1 text-xs font-semibold text-ok lg:mt-3">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Minggu 3 Aktif
+              Minggu 4 (100%)
             </span>
           </div>
 
@@ -229,11 +229,11 @@ export function AppShell({
           {/* Navigasi Ringkas Mobile/Tablet */}
           <nav
             aria-label="Navigasi Cepat Mobile"
-            className="flex flex-wrap items-center gap-1.5 border-t border-rule px-4 py-2.5 lg:hidden"
+            className="flex items-center gap-1.5 overflow-x-auto border-t border-rule px-4 py-2.5 lg:hidden"
           >
             <Link
               href="/"
-              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
                 pathname === "/"
                   ? "bg-accent text-paper"
                   : "border border-rule bg-cream text-ink"
@@ -244,7 +244,7 @@ export function AppShell({
             </Link>
             <Link
               href="/menu"
-              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
                 pathname === "/menu"
                   ? "bg-accent text-paper"
                   : "border border-rule bg-cream text-ink"
@@ -255,7 +255,7 @@ export function AppShell({
             </Link>
             <Link
               href="/pos"
-              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
                 pathname === "/pos"
                   ? "bg-accent text-paper"
                   : "border border-rule bg-cream text-ink"
@@ -266,7 +266,7 @@ export function AppShell({
             </Link>
             <Link
               href="/shift"
-              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
                 pathname === "/shift"
                   ? "bg-accent text-paper"
                   : "border border-rule bg-cream text-ink"
@@ -275,11 +275,33 @@ export function AppShell({
               <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Shift
             </Link>
+            <Link
+              href="/pengeluaran"
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+                pathname === "/pengeluaran"
+                  ? "bg-accent text-paper"
+                  : "border border-rule bg-cream text-ink"
+              }`}
+            >
+              <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
+              Biaya
+            </Link>
+            <Link
+              href="/laporan"
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+                pathname === "/laporan"
+                  ? "bg-accent text-paper"
+                  : "border border-rule bg-cream text-ink"
+              }`}
+            >
+              <FileBarChart2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Laporan
+            </Link>
             <button
               type="button"
               onClick={handleLogout}
               disabled={signingOut}
-              className="ml-auto inline-flex min-h-[38px] items-center gap-1 rounded-[6px] border border-rule bg-paper px-2.5 text-xs font-bold text-ink hover:bg-sand disabled:opacity-60"
+              className="ml-auto inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-[6px] border border-rule bg-paper px-2.5 text-xs font-bold text-ink hover:bg-sand disabled:opacity-60"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               {signingOut ? "..." : "Keluar"}
