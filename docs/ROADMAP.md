@@ -45,19 +45,19 @@ Dokumen ini menjadi acuan kerja mingguan Kelompok 5 MPSI dan dasar pelaporan pro
 ---
 
 ### Minggu 3 — Modul Fast POS Kasir, Cetak Struk & Tutup Kasir (WBS 4.0)
-**Status:** Terjadwal
+**Status:** Selesai
 
-- [ ] **WBS 4.1 (Keranjang & Kalkulasi Cepat):**
+- [x] **WBS 4.1 (Keranjang & Kalkulasi Cepat):**
   - Halaman `/pos` live terhubung ke `menu_pos` dan status shift aktif.
   - Menu berstatus *Habis* tampil nonaktif (*disabled*) dan ditolak sistem (Kriteria Penerimaan #2).
-  - Pilihan layanan `dine_in` / `take_away`, tombol pecahan uang cepat, kalkulasi kembalian *real-time*.
-- [ ] **WBS 4.2 (Bayar Tunai/QRIS & Cetak Struk):**
+  - Pilihan layanan `dine_in` / `take_away`, tombol pecahan uang cepat (`Uang Pas`, `Rp20.000`, `Rp50.000`, `Rp100.000`), kalkulasi kembalian *real-time*.
+- [x] **WBS 4.2 (Bayar Tunai/QRIS & Cetak Struk):**
   - Eksekusi transaksi via RPC `simpan_transaksi_pos` dengan `client_request_id` (UUID) untuk proteksi anti-klik ganda dan penanganan koneksi lambat dengan tombol coba lagi (mitigasi R-04).
   - Penolakan otomatis jika uang tunai diterima kurang dari total tagihan (Kriteria Penerimaan #3).
-  - Tampilan struk ringkas siap cetak via CSS `@media print`.
-- [ ] **WBS 4.3 (Buka Shift & Tutup Kasir / *Shift Closing*):**
-  - Halaman `/shift`: input modal kas awal (`buka_shift_kasir`), pantau rekap transaksi tunai vs QRIS shift berjalan, dan form *Shift Closing* (`tutup_shift_kasir`) untuk input kas fisik laci dan deteksi selisih kas otomatis (Kriteria Penerimaan #5).
-- [ ] **Laporan Dosen:** Bukti transaksi tunai & QRIS, contoh struk cetak, rekap *shift closing*, `docs/weekly-reports/week-03.md` + `Laporan_Progres_Minggu_3_Kelompok_5.docx`.
+  - Tampilan struk ringkas siap cetak via CSS `@media print` (`ReceiptModal.tsx`) dan cetak ulang dari riwayat shift.
+- [x] **WBS 4.3 (Buka Shift & Tutup Kasir / *Shift Closing*):**
+  - Halaman `/shift`: input modal kas awal (`buka_shift_kasir`), pantau rekap transaksi tunai vs QRIS shift berjalan, dan form *Shift Closing* (`tutup_shift_kasir`) dengan konfirmasi 2-langkah untuk input kas fisik laci dan deteksi selisih kas otomatis (Kriteria Penerimaan #5) + Berita Acara siap cetak.
+- [x] **Laporan Dosen:** Bukti transaksi tunai & QRIS, contoh struk cetak, rekap *shift closing*, `docs/weekly-reports/week-03.md` + `Laporan_Progres_Minggu_3_Kelompok_5.docx`.
 
 ---
 
