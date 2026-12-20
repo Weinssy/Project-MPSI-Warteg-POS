@@ -54,6 +54,10 @@ export interface ShiftKasir {
   status: ShiftStatus;
 }
 
+export interface ShiftKasirSummary extends ShiftKasir {
+  kasir_nama?: string;
+}
+
 export interface TransaksiPos {
   id: number;
   kode_struk: string;
@@ -67,6 +71,59 @@ export interface TransaksiPos {
   catatan: string | null;
   client_request_id: string;
   created_at: string;
+}
+
+export interface DetailTransaksiPos {
+  id: number;
+  transaksi_id: number;
+  menu_id: number;
+  nama_menu_snapshot: string;
+  harga_satuan: number;
+  qty: number;
+  subtotal: number;
+}
+
+export interface TransaksiReceiptData {
+  id: number;
+  kode_struk: string;
+  shift_id: number;
+  kasir_nama: string;
+  jenis_layanan: JenisLayanan;
+  metode_bayar: MetodeBayar;
+  total_tagihan: number;
+  uang_diterima: number;
+  uang_kembalian: number;
+  catatan: string | null;
+  created_at: string;
+  idempotent_replay?: boolean;
+  items: Array<{
+    nama_menu_snapshot: string;
+    harga_satuan: number;
+    qty: number;
+    subtotal: number;
+  }>;
+}
+
+export interface SimpanTransaksiResult {
+  transaksi_id: number;
+  kode_struk: string;
+  total_tagihan: number;
+  uang_diterima: number;
+  uang_kembalian: number;
+  idempotent_replay: boolean;
+}
+
+export interface TutupShiftResult {
+  shift_id: number;
+  jumlah_transaksi: number;
+  kas_awal: number;
+  total_tunai_sistem: number;
+  total_qris_sistem: number;
+  total_omzet: number;
+  ekspektasi_kas_laci: number;
+  kas_fisik_akhir: number;
+  selisih_kas: number;
+  status: ShiftStatus;
 }
 
 export interface Pengeluaran {
