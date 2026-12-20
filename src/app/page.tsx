@@ -1,13 +1,14 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Calculator,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   Database,
   GitBranch,
   Lock,
   Layers,
-  UtensilsCrossed,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Week1WireframePreview } from "@/components/Week1WireframePreview";
@@ -46,12 +47,12 @@ const ROADMAP_WEEKS = [
     week: "Minggu 3",
     wbs: "WBS 4.0",
     title: "Fast POS Live, Cetak Struk & Shift Closing",
-    status: "Terjadwal",
-    done: false,
+    status: "Selesai",
+    done: true,
     deliverables: [
-      "Transaksi POS live via RPC atomik anti-klik ganda",
+      "Transaksi POS live via RPC atomik anti-klik ganda (/pos)",
       "Cetak struk transaksi berbasis CSS @media print",
-      "Modul Buka Shift (kas awal) & Tutup Kasir (deteksi selisih fisik)",
+      "Modul Buka Shift (kas awal) & Tutup Kasir (deteksi selisih fisik) (/shift)",
       "Laporan Minggu 3 (.docx)",
     ],
   },
@@ -92,7 +93,7 @@ export default async function HomePage() {
                 <span>·</span>
                 <span>Dosen: Fahrul Razi, S.Kom., M.Kom.</span>
                 <span>·</span>
-                <span>Sprint Minggu 2 Aktif</span>
+                <span>Sprint Minggu 3 Aktif</span>
               </div>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                 Selamat Datang, {staff.profile.nama}
@@ -102,19 +103,29 @@ export default async function HomePage() {
                 <strong className="text-ink uppercase">
                   {staff.profile.role}
                 </strong>
-                . Modul <strong className="text-ink">Master Menu &amp; Habis</strong>{" "}
-                kini aktif terhubung ke database Supabase POS Warteg Pak Sanam.
+                . Modul <strong className="text-ink">Fast POS Kasir</strong> dan{" "}
+                <strong className="text-ink">Tutup Kasir (Shift)</strong> kini
+                aktif terhubung ke fungsi PostgreSQL RPC Supabase.
               </p>
             </div>
 
-            <Link
-              href="/menu"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-[6px] bg-accent px-4 py-2.5 text-sm font-bold text-paper transition-colors hover:bg-accent-deep"
-            >
-              <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
-              Buka Master Menu
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/pos"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-[6px] bg-accent px-4 py-2.5 text-sm font-bold text-paper transition-colors hover:bg-accent-deep"
+              >
+                <Calculator className="h-4 w-4" aria-hidden="true" />
+                Buka Fast POS
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/shift"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-[6px] border border-rule bg-cream px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-sand"
+              >
+                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                Shift Kasir
+              </Link>
+            </div>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -148,10 +159,10 @@ export default async function HomePage() {
                 Modul Aktif
               </div>
               <p className="mt-1.5 text-lg font-extrabold text-ink">
-                /login &amp; /menu
+                /menu, /pos, /shift
               </p>
               <p className="text-xs text-ink-soft">
-                CRUD Menu + Toggle Habis
+                Transaksi live &amp; tutup kasir
               </p>
             </div>
             <div className="rounded-[8px] border border-rule bg-cream p-3.5">
@@ -160,10 +171,10 @@ export default async function HomePage() {
                 Progres Roadmap
               </div>
               <p className="mt-1.5 text-lg font-extrabold text-ink">
-                Minggu 2 / 4
+                Minggu 3 / 4
               </p>
               <p className="text-xs text-ink-soft">
-                50% kumulatif (WBS 1.0–3.0)
+                80% kumulatif (WBS 1.0–4.0)
               </p>
             </div>
           </div>

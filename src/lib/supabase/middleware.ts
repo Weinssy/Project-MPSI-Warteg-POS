@@ -63,7 +63,7 @@ export async function updateSession(request: NextRequest) {
 
     if (profile?.aktif) {
       const targetUrl = request.nextUrl.clone();
-      targetUrl.pathname = "/menu";
+      targetUrl.pathname = "/pos";
       targetUrl.search = "";
       const redirectResponse = NextResponse.redirect(targetUrl);
       supabaseResponse.cookies.getAll().forEach((cookie) => {

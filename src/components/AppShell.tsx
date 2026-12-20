@@ -46,18 +46,18 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: "pos",
-    href: null,
+    href: "/pos",
     label: "Fast POS Kasir",
     sprint: "Minggu 3",
-    status: "planned",
+    status: "ready",
     icon: Calculator,
   },
   {
     id: "shift",
-    href: null,
+    href: "/shift",
     label: "Tutup Kasir (Shift)",
     sprint: "Minggu 3",
-    status: "planned",
+    status: "ready",
     icon: ClipboardCheck,
   },
   {
@@ -125,7 +125,7 @@ export function AppShell({
             </div>
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border border-ok/30 bg-ok-bg px-2.5 py-1 text-xs font-semibold text-ok lg:mt-3">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Minggu 2 Aktif
+              Minggu 3 Aktif
             </span>
           </div>
 
@@ -229,11 +229,11 @@ export function AppShell({
           {/* Navigasi Ringkas Mobile/Tablet */}
           <nav
             aria-label="Navigasi Cepat Mobile"
-            className="flex items-center gap-2 border-t border-rule px-4 py-2.5 lg:hidden"
+            className="flex flex-wrap items-center gap-1.5 border-t border-rule px-4 py-2.5 lg:hidden"
           >
             <Link
               href="/"
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] px-3 text-xs font-bold ${
+              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
                 pathname === "/"
                   ? "bg-accent text-paper"
                   : "border border-rule bg-cream text-ink"
@@ -244,23 +244,45 @@ export function AppShell({
             </Link>
             <Link
               href="/menu"
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] px-3 text-xs font-bold ${
+              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
                 pathname === "/menu"
                   ? "bg-accent text-paper"
                   : "border border-rule bg-cream text-ink"
               }`}
             >
               <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden="true" />
-              Master Menu
+              Menu
+            </Link>
+            <Link
+              href="/pos"
+              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+                pathname === "/pos"
+                  ? "bg-accent text-paper"
+                  : "border border-rule bg-cream text-ink"
+              }`}
+            >
+              <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
+              POS
+            </Link>
+            <Link
+              href="/shift"
+              className={`inline-flex min-h-[38px] items-center gap-1 rounded-[6px] px-2.5 text-xs font-bold ${
+                pathname === "/shift"
+                  ? "bg-accent text-paper"
+                  : "border border-rule bg-cream text-ink"
+              }`}
+            >
+              <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Shift
             </Link>
             <button
               type="button"
               onClick={handleLogout}
               disabled={signingOut}
-              className="ml-auto inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] border border-rule bg-paper px-3 text-xs font-bold text-ink hover:bg-sand disabled:opacity-60"
+              className="ml-auto inline-flex min-h-[38px] items-center gap-1 rounded-[6px] border border-rule bg-paper px-2.5 text-xs font-bold text-ink hover:bg-sand disabled:opacity-60"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              {signingOut ? "Keluar..." : "Keluar"}
+              {signingOut ? "..." : "Keluar"}
             </button>
           </nav>
         </div>

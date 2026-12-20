@@ -7,9 +7,9 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 function sanitizeRedirectTarget(rawNext: string | undefined): string {
   if (!rawNext || !rawNext.startsWith("/") || rawNext.startsWith("//")) {
-    return "/menu";
+    return "/pos";
   }
-  return rawNext === "/login" ? "/menu" : rawNext;
+  return rawNext === "/login" ? "/pos" : rawNext;
 }
 
 export function LoginForm({
